@@ -1,0 +1,9 @@
+quality:
+  bit_depth: 12
+  max_black_clipping_fraction: 0.01
+  max_white_clipping_fraction: 0.01
+  min_blur_score: 30.0
+  min_contrast_proxy: 0.10
+
+# Thresholds above are engineering starting points only.
+# They must be calibrated and validated for the actual detector/protocol.

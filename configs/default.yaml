@@ -1,0 +1,43 @@
+dataset:
+  name: siim_acr
+  root: C:/vision-segmentation_R
+  image_dir_train: images/dicom-images-train
+  image_dir_test: images/dicom-images-train
+  train_csv: data/train-rle.csv
+  val_csv: data/val-rle.csv
+  test_csv: data/test-rle.csv
+  aligned_images_dir: aligned_dataset/images
+  aligned_masks_dir: aligned_dataset/masks
+  image_size: 224
+  preserve_original_dicom: true
+  allow_generated_split: false
+model:
+  name: densenet121
+  input_channels: 3
+  num_classes: 1
+  pretrained: false
+preprocessing:
+  name: opencv_medical
+  clahe: true
+  median_kernel: 3
+  bilateral: false
+  image_size: 224
+training:
+  epochs: 25
+  batch_size: 4
+  learning_rate: 0.0001
+  num_workers: 0
+  device: auto
+  seed: 42
+  checkpoint_every_batches: 25
+  auto_resume: true
+  monitor: pr_auc
+  save_epoch_checkpoints: true
+validation:
+  run_preflight: true
+  check_missing_files: true
+  check_image_readability: true
+  check_tensor_shape: true
+  max_scan_items: 16
+output:
+  directory: outputs
